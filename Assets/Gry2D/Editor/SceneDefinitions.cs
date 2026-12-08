@@ -558,6 +558,7 @@ namespace Gry2D.EditorTools
             var ice = MakeTilemap(grid, "Lod", Warstwy.SortTeren, 0, true, AssetFactory.Ice);
             var origin = new Vector2Int(-11, -7);
             FillAscii(k_Map12, origin, terrain, planks, ice);
+            BakeTilemapColliders(terrain, planks, ice);
             var player = Player(CellBase(k_Map12, origin, 2, 8) + Vector2.up * 0.05f);
             var cursor = SpriteObj("Kursor_komorki", AssetFactory.Sprite("Ksztalty/Kwadrat"), Vector2.zero, Warstwy.SortPierwszyPlan, 10);
             cursor.color = new Color(1f, 0.9f, 0.2f, 0.35f);
@@ -689,6 +690,7 @@ namespace Gry2D.EditorTools
             var o = new Vector2Int(-12, -7);
             var m = k_Map15;
             FillAscii(m, o, terrain, planks, ice);
+            BakeTilemapColliders(terrain, planks, ice);
             System.Func<int, int, Vector2> At = (col, row) => CellBase(m, o, col, row);
 
             var coins = Group("Monety");

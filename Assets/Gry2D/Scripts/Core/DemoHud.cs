@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -56,6 +57,7 @@ namespace Gry2D
             SuppressMainAction = spaceIsGameplay;
             // zapytania fizyki 2D (Raycast, OverlapCircle) nie trafiają w collider, w którym się zaczynają
             Physics2D.queriesStartInColliders = false;
+            RebuildTilemapColliders();
             if (font == null)
                 font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             Refresh();
@@ -218,6 +220,19 @@ namespace Gry2D
             sh.effectColor = new Color(0, 0, 0, 0.85f);
             sh.effectDistance = new Vector2(1.5f, -1.5f);
             return t;
+        }
+
+        /// <summary>
+        /// Kształty kolizji Tilemap budowane na starcie sceny: Tilemap Collider 2D przetwarza kafelki,
+        /// Composite Collider 2D łączy je w obrys. Bez tego kompozyt zapisany w scenie bez geometrii
+        /// nie miałby kolizji (postać spadałaby przez teren).
+        /// </summary>
+        public static void RebuildTilemapColliders()
+        {
+            foreach (var tc in FindObjectsByType<TilemapCollider2D>(FindObjectsSortMode.None))
+                tc.ProcessTilemapChanges();
+            foreach (var cc in FindObjectsByType<CompositeCollider2D>(FindObjectsSortMode.None))
+                cc.GenerateGeometry();
         }
     }
 }

@@ -466,6 +466,23 @@ namespace Gry2D.EditorTools
             }
         }
 
+        /// <summary>
+        /// Po wypełnieniu Tilemap w edytorze: przetwórz kafelki w Tilemap Collider 2D i wygeneruj obrys
+        /// Composite Collider 2D, żeby scena zapisała się z gotową geometrią kolizji.
+        /// </summary>
+        public static void BakeTilemapColliders(params Tilemap[] maps)
+        {
+            foreach (var tm in maps)
+            {
+                if (tm == null) continue;
+                tm.RefreshAllTiles();
+                var tc = tm.GetComponent<TilemapCollider2D>();
+                if (tc != null) tc.ProcessTilemapChanges();
+                var cc = tm.GetComponent<CompositeCollider2D>();
+                if (cc != null) cc.GenerateGeometry();
+            }
+        }
+
         /// <summary>Pozycja świata środka dolnej krawędzi komórki mapy znaków (do ustawiania obiektów).</summary>
         public static Vector2 CellBase(string[] rows, Vector2Int origin, int col, int row)
             => new Vector2(origin.x + col + 0.5f, origin.y + (rows.Length - 1 - row));
